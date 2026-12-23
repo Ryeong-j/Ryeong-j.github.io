@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HJP 한정판 — 온디바이스 AI 명함 관리 앱 | 정성령</title>
+<meta name="description" content="명함 인식부터 검색·대화·메일 초안까지 기기 안에서 처리하는 Android 앱">
+<meta property="og:title" content="HJP 한정판 — 온디바이스 AI 명함 관리 앱 | 정성령">
+<meta property="og:description" content="명함 인식부터 검색·대화·메일 초안까지 기기 안에서 처리하는 Android 앱">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="brand" href="../index.html">정성령<span>SeongRyeong Jeong</span></a>
+  <nav><a href="../index.html#projects">프로젝트</a><a href="../index.html#experience">경력</a><a href="../index.html#awards">수상</a><a href="../index.html#publications">논문</a><a href="../index.html#skills">기술</a><a class="gh" href="https://github.com/Ryeong-j" target="_blank" rel="noopener">GitHub</a></nav>
+</div></header>
+
+<main class="project">
+<div class="wrap narrow">
+  <a class="back" href="../index.html#projects">← 전체 프로젝트</a>
+  <header class="p-head">
+    <p class="eyebrow">온디바이스 AI 명함 관리 앱</p>
+    <h1>HJP 한정판</h1>
+    <p class="lead">명함 인식부터 검색·대화·메일 초안까지 기기 안에서 처리하는 Android 앱</p>
+    <div class="p-meta"><div><span>수상</span><b>🏆 Human AI Studio Festival 2026 우수상</b></div><div><span>기간</span><b>2026.03 – 2026.11</b></div><div><span>인원</span><b>5명</b></div><div><span>구분</span><b>휴먼AI공학전공 캡스톤디자인</b></div></div>
+    <a class="btn primary" href="https://github.com/Ryeong-j/hjp-business-card-agent" target="_blank" rel="noopener">GitHub 저장소 보기</a>
+  </header>
+  <figure class="frame hero-fig"><a href="../assets/hjp/architecture.svg" target="_blank" rel="noopener" title="원본 크기로 보기"><img src="../assets/hjp/architecture.svg" alt="HJP 한정판 시스템 구조"></a></figure>
+  <section class="block"><h2>개요</h2><div class="ps">
+  <div class="ps-card"><h3>문제</h3><p>명함에는 이름·연락처 같은 개인정보가 들어 있지만, 기존 앱은 사진을 서버로 보내 인식하는 경우가 많습니다.</p><p>글자를 읽어 저장하는 데서 끝나 &quot;그 사람한테 메일 써 줘&quot; 같은 후속 업무로 이어지지 않습니다.</p></div>
+  <div class="ps-card accent"><h3>해결</h3><p>촬영 → 글자 인식(OCR)·항목 분류(KIE) → 저장 → 하이브리드 검색 → 대화형 에이전트 → 메일·문자·일정 작성 화면까지 모두 기기 안에서 처리합니다.</p><p>같은 Kotlin 코드를 노트북에서도 돌려 휴대폰 없이 검증하고 시연할 수 있게 했습니다.</p></div></div></section><section class="block"><h2>담당 역할</h2><ol class="roles"><li><span class="num">01</span><div><h4>하이브리드 검색</h4><p>EmbeddingGemma를 기기 안에서 실행하고, 키워드 검색(FTS4 단계별)과 의미 검색을 합쳤습니다. A/B 검증 뒤 도입해 Recall@1이 0.76에서 0.94로 올랐고, 전화·이메일 질의는 의미 검색을 빼 P@5를 0.233에서 1.000으로 높였습니다.</p></div></li><li><span class="num">02</span><div><h4>멀티턴 대화</h4><p>대명사·생략형 후속 질문, &quot;처음에 물어본 사람&quot; 같은 순서 지시, 정정 발화를 처리했습니다. 답에 필요한 사실을 코드가 이미 알면 모델에 맡기지 않는 방식으로, 고정 챌린지 셋을 25/50에서 47/50으로 올렸습니다.</p></div></li><li><span class="num">03</span><div><h4>평가 데이터·도구</h4><p>합성 명함 1,000장 평가셋을 만들며 동명이인 비율을 51.4%에서 3.2%로 낮췄고, 검색·멀티턴 평가 스크립트를 직접 작성했습니다.</p></div></li><li><span class="num">04</span><div><h4>세 트랙 통합과 배포</h4><p>OCR·검색·멀티턴을 Gradle 모듈 13개 구조로 통합하고, 토큰 없이 모델을 준비하는 흐름과 실기기 설치 스크립트를 만들어 갤럭시 S21에서 검증했습니다. 통합 저장소 커밋 99개 중 84개가 제 커밋입니다.</p></div></li></ol></section><section class="block"><h2>OCR 학습 데이터와 평가 데이터 흐름</h2><figure class="frame"><a href="../assets/hjp/data_pipeline.svg" target="_blank" rel="noopener" title="원본 크기로 보기"><img src="../assets/hjp/data_pipeline.svg" alt="OCR 학습 데이터와 평가 데이터 흐름" loading="lazy"></a></figure><p class="caption">합성 명함 생성기에서 OCR·KIE 모델용 데이터와 검색·멀티턴 평가 데이터를 만든 과정입니다.</p></section><section class="block"><h2>문제 해결 사례</h2><div class="table-wrap"><table class="cases"><thead><tr><th>문제</th><th>해결</th><th>결과</th></tr></thead><tbody><tr><td>&quot;처음에 물어본 사람&quot;을 새 검색어로 읽어 엉뚱한 사람을 답함</td><td>대화에 나온 인물을 등장 순서대로 쌓고 순서 표현을 그 목록으로 풂</td><td class='res'>0/10 → 10/10</td></tr><tr><td>빈 칸을 물으면 모델이 옆 칸 값으로 채워 답함</td><td>값이 없다는 사실은 코드가 알므로 코드가 직접 답함</td><td class='res'>5/10 → 10/10</td></tr><tr><td>전화번호 검색에 의미 검색이 섞여 엉뚱한 명함이 올라옴</td><td>전화·이메일 질의는 의미 검색을 융합에서 뺌</td><td class='res'>P@5 0.233 → 1.000</td></tr></tbody></table></div></section><section class="block"><h2>결과</h2><div class="metrics"><div class="metric"><b>0.930</b><span>검색 Recall@5 (질의 203개)</span></div><div class="metric"><b>47/50</b><span>멀티턴 고정 챌린지 셋</span></div><div class="metric"><b>1.000</b><span>답변 Faithfulness</span></div><div class="metric"><b>5.7–9.3초</b><span>갤럭시 S21 응답 시간</span></div></div><p class="caption">검색·멀티턴 수치는 합성 명함 1,000장 기준이며, LLM이 답하는 턴의 실기기 응답은 5.7–9.3초, LLM을 거치지 않는 경로는 0.05–0.76초입니다.</p></section><section class="block"><h2>화면과 실험 기록</h2><div class="gallery one"><figure><a href="../assets/hjp/app_screens.png" target="_blank" rel="noopener"><img src="../assets/hjp/app_screens.png" alt="앱 화면 (홈 · 촬영 · 목록 · 상세 · 채팅)" loading="lazy"></a><figcaption>앱 화면 (홈 · 촬영 · 목록 · 상세 · 채팅)</figcaption></figure></div><p class="caption">화면 속 명함은 모두 합성 데이터입니다.</p></section><section class="block"><h2>기술 스택</h2><ul class="tags big"><li>Kotlin</li><li>Jetpack Compose</li><li>Room · SQLite FTS4</li><li>PP-OCRv5 (ONNX Runtime)</li><li>MiniLM KIE</li><li>EmbeddingGemma-300M</li><li>Gemma 4 E2B · LiteRT-LM</li><li>RRF 하이브리드 검색</li><li>Python 평가 도구</li></ul></section>
+  <nav class="pager">
+    <a href="jerk5.html"><span>이전 프로젝트</span>Jerk5</a>
+    <a href="tip.html" class="next"><span>다음 프로젝트</span>TIP</a>
+  </nav>
+</div>
+</main>
+<footer class="footer"><div class="wrap footer-in">
+  <span>© 2026 정성령</span>
+  <a href="https://github.com/Ryeong-j" target="_blank" rel="noopener">github.com/Ryeong-j</a>
+</div></footer>
+</body>
+</html>

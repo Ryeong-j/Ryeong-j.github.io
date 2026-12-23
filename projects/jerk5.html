@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jerk5 — 역도 AI 보조 심판 | 정성령</title>
+<meta name="description" content="3D 스켈레톤과 바벨 궤적으로 역도 성공·실패를 판정하는 웹 서비스">
+<meta property="og:title" content="Jerk5 — 역도 AI 보조 심판 | 정성령">
+<meta property="og:description" content="3D 스켈레톤과 바벨 궤적으로 역도 성공·실패를 판정하는 웹 서비스">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="brand" href="../index.html">정성령<span>SeongRyeong Jeong</span></a>
+  <nav><a href="../index.html#projects">프로젝트</a><a href="../index.html#experience">경력</a><a href="../index.html#awards">수상</a><a href="../index.html#publications">논문</a><a href="../index.html#skills">기술</a><a class="gh" href="https://github.com/Ryeong-j" target="_blank" rel="noopener">GitHub</a></nav>
+</div></header>
+
+<main class="project">
+<div class="wrap narrow">
+  <a class="back" href="../index.html#projects">← 전체 프로젝트</a>
+  <header class="p-head">
+    <p class="eyebrow">역도 AI 보조 심판</p>
+    <h1>Jerk5</h1>
+    <p class="lead">3D 스켈레톤과 바벨 궤적으로 역도 성공·실패를 판정하는 웹 서비스</p>
+    <div class="p-meta"><div><span>수상</span><b>🏆 상명대 캡스톤디자인 경진대회 대상</b></div><div><span>기간</span><b>2026.03 – 2026.06</b></div><div><span>인원</span><b>5명</b></div><div><span>구분</span><b>빅데이터융합전공 캡스톤디자인</b></div></div>
+    <a class="btn primary" href="https://github.com/Ryeong-j/jerk5-weightlifting-ai-referee" target="_blank" rel="noopener">GitHub 저장소 보기</a>
+  </header>
+  <figure class="frame hero-fig"><a href="../assets/jerk5/overview.svg" target="_blank" rel="noopener" title="원본 크기로 보기"><img src="../assets/jerk5/overview.svg" alt="Jerk5 전체 구조"></a></figure>
+  <section class="block"><h2>개요</h2><div class="ps">
+  <div class="ps-card"><h3>문제</h3><p>역도는 심판 3명이 짧은 순간을 눈으로 보고 성공·실패를 판정합니다. 팔을 끝까지 펴 고정하는 lockout처럼 미세한 동작에서는 판정이 엇갈립니다.</p><p>관절만 추정하는 기존 방식은 바벨의 움직임을 보지 못하고, 어떤 규정을 어겼는지 설명하지 못합니다.</p></div>
+  <div class="ps-card accent"><h3>해결</h3><p>경기 영상에서 3D 스켈레톤 17점과 바벨 원판 중심 2점을 하나의 19-node 그래프로 합쳐 STGCN++로 판정합니다.</p><p>판정 뒤에는 Gemini가 IWF 규정을 근거로 실패 원인이나 자세 코칭을 덧붙이고, 이 과정을 하나의 웹 서비스로 묶었습니다.</p></div></div></section><section class="block"><h2>담당 역할</h2><ol class="roles"><li><span class="num">01</span><div><h4>통합 추론 파이프라인</h4><p>팀원별로 따로 만든 스켈레톤 추출·바벨 추적·19-node 정합·STGCN++ 판정을 영상 한 편 단위로 한 번에 실행하는 run_pipeline을 만들었습니다. 단계별 진행 상황을 화면에 알리고, 5개 fold의 확률을 평균합니다. 최종 서비스의 orchestrate.py가 이 구조를 그대로 씁니다.</p></div></li><li><span class="num">02</span><div><h4>Streamlit 웹 서비스</h4><p>영상 업로드, 경기 정보 입력, 판정 카드, 오버레이 재생, 분석별 결과 저장 구조를 만들었습니다. 최종 앱이 이 화면 흐름과 저장 구조를 이어받아 확장했습니다.</p></div></li><li><span class="num">03</span><div><h4>고정 URL 배포</h4><p>로컬 GPU 서버의 서비스를 포트 개방 없이 외부에 공개했습니다. 실행할 때마다 바뀌는 터널 주소를 Cloudflare KV에 기록하고, 고정 주소의 Pages Function이 그 주소로 프록시합니다. WebSocket 403과 빈 화면 문제를 헤더 처리로 해결했습니다.</p></div></li></ol></section><section class="block"><h2>서비스 배포 구조</h2><figure class="frame"><a href="../assets/jerk5/deployment.svg" target="_blank" rel="noopener" title="원본 크기로 보기"><img src="../assets/jerk5/deployment.svg" alt="서비스 배포 구조" loading="lazy"></a></figure><p class="caption">로컬 GPU 서버의 Streamlit을 바뀌지 않는 주소 하나로 외부에 공개하는 구조입니다.</p></section><section class="block"><h2>결과</h2><div class="metrics"><div class="metric"><b>대상</b><span>캡스톤디자인 경진대회</span></div><div class="metric"><b>0.964</b><span>인상 정확도 (5-fold 평균)</span></div><div class="metric"><b>0.914</b><span>인상 실패 재현율</span></div><div class="metric"><b>1,844</b><span>직접 자른 경기 클립</span></div></div><p class="caption">최종 모델은 STGCN++ (SSL 사전학습 + 19-node + 팔꿈치 각도 채널)이며, 용상은 정확도 0.925 · 실패 재현율 0.853입니다. 바벨 노드를 더하자 최고 fold 실패 재현율이 인상 0.960 → 0.987로 올랐습니다.</p></section><section class="block"><h2>화면과 실험 기록</h2><div class="gallery"><figure><a href="../assets/jerk5/demo1.png" target="_blank" rel="noopener"><img src="../assets/jerk5/demo1.png" alt="업로드 · 구간 지정 · 경기 정보 입력" loading="lazy"></a><figcaption>업로드 · 구간 지정 · 경기 정보 입력</figcaption></figure><figure><a href="../assets/jerk5/demo2.png" target="_blank" rel="noopener"><img src="../assets/jerk5/demo2.png" alt="판정 결과 · 오버레이 · 바벨 궤적" loading="lazy"></a><figcaption>판정 결과 · 오버레이 · 바벨 궤적</figcaption></figure><figure><a href="../assets/jerk5/demo4.png" target="_blank" rel="noopener"><img src="../assets/jerk5/demo4.png" alt="Gemini AI 브리핑" loading="lazy"></a><figcaption>Gemini AI 브리핑</figcaption></figure><figure><a href="../assets/jerk5/demo5.png" target="_blank" rel="noopener"><img src="../assets/jerk5/demo5.png" alt="3D 메시 (SMPL-X)" loading="lazy"></a><figcaption>3D 메시 (SMPL-X)</figcaption></figure></div><p class="caption">데모 화면의 입력 영상 프레임은 IWF 공식 방송에서 발췌했으며 저작권은 IWF에 있습니다.</p></section><section class="block"><h2>기술 스택</h2><ul class="tags big"><li>PyTorch</li><li>NLF (3D Pose)</li><li>YOLO26m</li><li>CoTracker3</li><li>STGCN++</li><li>HiCLR SSL</li><li>Gemini API</li><li>SMPL-X · gsplat</li><li>Streamlit</li><li>Cloudflare Tunnel · Pages · KV</li><li>Weights &amp; Biases</li></ul></section>
+  <nav class="pager">
+    <a href="dcc.html"><span>이전 프로젝트</span>Data Creator Camp 2024</a>
+    <a href="hjp.html" class="next"><span>다음 프로젝트</span>HJP 한정판</a>
+  </nav>
+</div>
+</main>
+<footer class="footer"><div class="wrap footer-in">
+  <span>© 2026 정성령</span>
+  <a href="https://github.com/Ryeong-j" target="_blank" rel="noopener">github.com/Ryeong-j</a>
+</div></footer>
+</body>
+</html>
