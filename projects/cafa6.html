@@ -10,6 +10,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/zoom.js" defer></script>
 </head>
 <body>
 <header class="topbar"><div class="wrap topbar-in">
@@ -17,25 +18,25 @@
   <nav><a href="../index.html#projects">프로젝트</a><a href="../index.html#experience">경력</a><a href="../index.html#awards">수상</a><a href="../index.html#publications">논문</a><a href="../index.html#skills">기술</a><a class="gh" href="https://github.com/Ryeong-j" target="_blank" rel="noopener">GitHub</a></nav>
 </div></header>
 
-<main class="project">
-<div class="wrap narrow">
-  <a class="back" href="../index.html#projects">← 전체 프로젝트</a>
+<main class="wrap project">
   <header class="p-head">
-    <p class="eyebrow">단백질 기능 예측</p>
-    <h1>CAFA 6</h1>
-    <p class="lead">3D 구조·서열·도메인·상동성 근거를 결합한 단백질 기능(GO) 예측</p>
-    <div class="p-meta"><div><span>수상</span><b>🥈 Kaggle CAFA 6 은메달 (92위 / 2,259팀)</b></div><div><span>기간</span><b>2025.11 – 2026.01</b></div><div><span>인원</span><b>5명</b></div><div><span>구분</span><b>Microsoft AI School 8기</b></div></div>
-    <a class="btn primary" href="https://github.com/Ryeong-j/cafa6-protein-function-prediction" target="_blank" rel="noopener">GitHub 저장소 보기</a>
+    <div>
+      <a class="back" href="../index.html">← 전체 프로젝트</a>
+      <p class="eyebrow">단백질 기능 예측</p>
+      <h1>CAFA 6</h1>
+      <p class="intro">3D 구조·서열·도메인·상동성 근거를 결합한 단백질 기능(GO) 예측</p>
+      <dl><div><dt>수상</dt><dd>Kaggle CAFA 6 은메달 (92위 / 2,259팀)</dd></div><div><dt>기간</dt><dd>2025.11 – 2026.01</dd></div><div><dt>인원</dt><dd>5명</dd></div><div><dt>구분</dt><dd>Microsoft AI School 8기</dd></div></dl>
+      <a class="btn" href="https://github.com/Ryeong-j/cafa6-protein-function-prediction" target="_blank" rel="noopener">GitHub 저장소 보기</a>
+    </div>
+    <figure><a class="zoom" href="../assets/cafa6/pipeline.svg" target="_blank" rel="noopener"><img src="../assets/cafa6/pipeline.svg" alt="CAFA 6 팀 예측 파이프라인"></a><figcaption>CAFA 6 팀 예측 파이프라인</figcaption></figure>
   </header>
-  <figure class="frame hero-fig"><a href="../assets/cafa6/pipeline.svg" target="_blank" rel="noopener" title="원본 크기로 보기"><img src="../assets/cafa6/pipeline.svg" alt="CAFA 6 팀 예측 파이프라인"></a></figure>
-  <section class="block"><h2>개요</h2><div class="ps">
-  <div class="ps-card"><h3>문제</h3><p>아미노산 서열만으로 4만 개가 넘는 Gene Ontology 용어 중 단백질의 기능을 맞혀야 합니다.</p><p>후보 용어의 99.5% 이상이 오답일 만큼 정답이 드물고, 용어끼리 부모·자식 관계로 얽혀 있으며, 정답지 자체도 미완성입니다.</p></div>
-  <div class="ps-card accent"><h3>해결</h3><p>Foldseek 3D 구조 검색, TA-ESM2(서열 + 계통), InterPro 도메인, DIAMOND 상동성 검색의 네 갈래 근거로 예측한 뒤 하나의 확률로 결합했습니다.</p><p>같은 서열이라도 어떤 생물의 단백질인지에 따라 기능이 달라질 수 있어, 생물 계통 정보를 모델에 직접 넣었습니다.</p></div></div></section><section class="block"><h2>담당 역할</h2><ol class="roles"><li><span class="num">01</span><div><h4>TA-ESM2 공동 설계</h4><p>ESM2 서열 표현을 Query로, 생물 계통 7단계 임베딩을 Key·Value로 쓰는 Cross-Attention 구조를 팀장과 함께 설계했습니다.</p></div></li><li><span class="num">02</span><div><h4>ML 엔지니어링</h4><p>Azure ML GPU 클러스터에서 TA-ESM2를 학습하고, 20회가 넘는 하이퍼파라미터 실험을 MLflow로 추적했습니다.</p></div></li><li><span class="num">03</span><div><h4>학습 결과 검증</h4><p>계통 임베딩을 PCA로 시각화해, 같은 목·과의 종은 같은 벡터를 공유하고 속부터 갈라지는 것을 확인했습니다.</p></div></li></ol></section><section class="block"><h2>담당 영역: TA-ESM2 모델 구조</h2><figure class="frame"><a href="../assets/cafa6/ta-esm2.svg" target="_blank" rel="noopener" title="원본 크기로 보기"><img src="../assets/cafa6/ta-esm2.svg" alt="담당 영역: TA-ESM2 모델 구조" loading="lazy"></a></figure><p class="caption">ESM2 서열 표현에 생물 계통 7단계를 Cross-Attention으로 결합해 GO 40,122개 용어의 확률을 냅니다.</p></section><section class="block"><h2>결과</h2><div class="metrics"><div class="metric"><b>은메달</b><span>Kaggle CAFA 6</span></div><div class="metric"><b>92위</b><span>2,259팀 중</span></div><div class="metric"><b>0.38737</b><span>Private 리더보드 점수</span></div><div class="metric"><b>≈0.275</b><span>TA-ESM2 검증 Weighted F-max</span></div></div><p class="caption">팀 최종 제출은 Private 리더보드 0.38737점으로 2,259팀 중 92위(은메달)를 기록했습니다.</p></section><section class="block"><h2>화면과 실험 기록</h2><div class="gallery"><figure><a href="../assets/cafa6/ta-esm2-mlflow.png" target="_blank" rel="noopener"><img src="../assets/cafa6/ta-esm2-mlflow.png" alt="MLflow로 추적한 TA-ESM2 학습 지표" loading="lazy"></a><figcaption>MLflow로 추적한 TA-ESM2 학습 지표</figcaption></figure><figure><a href="../assets/cafa6/ta-esm2-pca.png" target="_blank" rel="noopener"><img src="../assets/cafa6/ta-esm2-pca.png" alt="계통 임베딩 PCA (목 · 과 · 속)" loading="lazy"></a><figcaption>계통 임베딩 PCA (목 · 과 · 속)</figcaption></figure></div></section><section class="block"><h2>Microsoft Azure 활용</h2><p>모델 학습과 대규모 구조 검색을 Azure ML Job으로 실행했습니다. 코드·환경·데이터를 모두 버전으로 등록해 어떤 실험이든 같은 조건으로 다시 돌릴 수 있게 했습니다.</p><figure class="frame"><a href="../assets/cafa6/azure.svg" target="_blank" rel="noopener" title="원본 크기로 보기"><img src="../assets/cafa6/azure.svg" alt="Azure 구성" loading="lazy"></a></figure><ul class="azure"><li><b>Compute Cluster</b><span>A100 · T4 GPU, 최소 노드 0 · 유휴 2분 뒤 자동 축소 — 쓰지 않을 때 과금 0원</span></li><li><b>Data Asset · Blob 마운트</b><span>데이터를 버전으로 등록(공유 자산 버전 45까지)하고 노드에 읽기 전용 마운트 — 수십 GB를 매번 내려받지 않음</span></li><li><b>Environment</b><span>PyTorch·CUDA 환경을 버전으로 등록해 모든 작업이 같은 환경 사용</span></li><li><b>Job · SDK</b><span>로컬에서 Python SDK로 작업 제출, 코드 스냅샷 자동 업로드로 실험 재현</span></li><li><b>MLflow</b><span>loss · lr · Weighted F-max를 같은 지표로 기록해 실험 비교</span></li></ul></section><section class="block"><h2>기술 스택</h2><ul class="tags big"><li>PyTorch</li><li>Hugging Face Transformers (ESM2)</li><li>PEFT (LoRA)</li><li>Azure Machine Learning</li><li>MLflow</li><li>Foldseek</li><li>AlphaFold DB</li><li>DIAMOND + LMDB</li><li>InterPro</li></ul></section>
-  <nav class="pager">
+  <ul class="metrics"><li><b>은메달</b><span>Kaggle CAFA 6</span></li><li><b>92위</b><span>2,259팀 중</span></li><li><b>0.38737</b><span>Private 리더보드 점수</span></li><li><b>≈0.275</b><span>TA-ESM2 검증 Weighted F-max</span></li></ul>
+  <p class="note">팀 최종 제출은 Private 리더보드 0.38737점으로 2,259팀 중 92위(은메달)를 기록했습니다.</p>
+  <section class="ps"><div><h2>문제</h2><p>아미노산 서열만으로 4만 개가 넘는 Gene Ontology 용어 중 단백질의 기능을 맞혀야 합니다.</p><p>후보 용어의 99.5% 이상이 오답일 만큼 정답이 드물고, 용어끼리 부모·자식 관계로 얽혀 있으며, 정답지 자체도 미완성입니다.</p></div><div class="ink"><h2>해결</h2><p>Foldseek 3D 구조 검색, TA-ESM2(서열 + 계통), InterPro 도메인, DIAMOND 상동성 검색의 네 갈래 근거로 예측한 뒤 하나의 확률로 결합했습니다.</p><p>같은 서열이라도 어떤 생물의 단백질인지에 따라 기능이 달라질 수 있어, 생물 계통 정보를 모델에 직접 넣었습니다.</p></div></section><section><h2>담당 역할</h2><ol class="roles n3"><li><h3>TA-ESM2 공동 설계</h3><p>ESM2 서열 표현을 Query로, 생물 계통 7단계 임베딩을 Key·Value로 쓰는 Cross-Attention 구조를 팀장과 함께 설계했습니다.</p></li><li><h3>ML 엔지니어링</h3><p>Azure ML GPU 클러스터에서 TA-ESM2를 학습하고, 20회가 넘는 하이퍼파라미터 실험을 MLflow로 추적했습니다.</p></li><li><h3>학습 결과 검증</h3><p>계통 임베딩을 PCA로 시각화해, 같은 목·과의 종은 같은 벡터를 공유하고 속부터 갈라지는 것을 확인했습니다.</p></li></ol></section><section><h2>구조와 화면 <small>누르면 크게 보입니다</small></h2><div class="gallery"><figure class="wide"><a class="zoom" href="../assets/cafa6/ta-esm2.svg" target="_blank" rel="noopener"><img src="../assets/cafa6/ta-esm2.svg" alt="ESM2 서열 표현에 생물 계통 7단계를 Cross-Attention으로 결합해 GO 40,122개 용어의 확률을 냅니다." loading="lazy"></a><figcaption>ESM2 서열 표현에 생물 계통 7단계를 Cross-Attention으로 결합해 GO 40,122개 용어의 확률을 냅니다.</figcaption></figure><figure><a class="zoom" href="../assets/cafa6/ta-esm2-mlflow.png" target="_blank" rel="noopener"><img src="../assets/cafa6/ta-esm2-mlflow.png" alt="MLflow로 추적한 TA-ESM2 학습 지표" loading="lazy"></a><figcaption>MLflow로 추적한 TA-ESM2 학습 지표</figcaption></figure><figure><a class="zoom" href="../assets/cafa6/ta-esm2-pca.png" target="_blank" rel="noopener"><img src="../assets/cafa6/ta-esm2-pca.png" alt="계통 임베딩 PCA (목 · 과 · 속)" loading="lazy"></a><figcaption>계통 임베딩 PCA (목 · 과 · 속)</figcaption></figure></div></section><section><h2>Microsoft Azure 활용</h2><div class="azure"><figure><a class="zoom" href="../assets/cafa6/azure.svg" target="_blank" rel="noopener"><img src="../assets/cafa6/azure.svg" alt="Azure 구성" loading="lazy"></a><figcaption>Azure 구성</figcaption></figure><div><p>모델 학습과 대규모 구조 검색을 Azure ML Job으로 실행했습니다. 코드·환경·데이터를 모두 버전으로 등록해 어떤 실험이든 같은 조건으로 다시 돌릴 수 있게 했습니다.</p><ul><li><b>Compute Cluster</b><span>A100 · T4 GPU, 최소 노드 0 · 유휴 2분 뒤 자동 축소 — 쓰지 않을 때 과금 0원</span></li><li><b>Data Asset · Blob 마운트</b><span>데이터를 버전으로 등록(공유 자산 버전 45까지)하고 노드에 읽기 전용 마운트 — 수십 GB를 매번 내려받지 않음</span></li><li><b>Environment</b><span>PyTorch·CUDA 환경을 버전으로 등록해 모든 작업이 같은 환경 사용</span></li><li><b>Job · SDK</b><span>로컬에서 Python SDK로 작업 제출, 코드 스냅샷 자동 업로드로 실험 재현</span></li><li><b>MLflow</b><span>loss · lr · Weighted F-max를 같은 지표로 기록해 실험 비교</span></li></ul></div></div></section><section class="stack"><h2>기술 스택</h2><p>PyTorch, Hugging Face Transformers (ESM2), PEFT (LoRA), Azure Machine Learning, MLflow, Foldseek, AlphaFold DB, DIAMOND + LMDB, InterPro</p></section>
+  <nav class="pager" aria-label="다른 프로젝트">
     <a href="tip.html"><span>이전 프로젝트</span>TIP</a>
-    <a href="dcc.html" class="next"><span>다음 프로젝트</span>2024 데이터 크리에이터 캠프</a>
+    <a href="dcc.html"><span>다음 프로젝트</span>2024 데이터 크리에이터 캠프</a>
   </nav>
-</div>
 </main>
 <footer class="footer"><div class="wrap footer-in">
   <span>© 2026 정성령</span>
